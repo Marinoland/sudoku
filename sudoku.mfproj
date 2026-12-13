@@ -1,0 +1,31 @@
+{
+  "application": {
+    "id": "org.marino.sudoku",
+    "name": "Sudoku",
+    "icon": "assets/sudoku_icon.png"
+  },
+  "platforms": [
+    "linux",
+    "windows",
+    "android",
+    "web"
+  ],
+  "components": [
+    "sound",
+    "ads"
+  ],
+  "ads": {
+    "android": {
+      "appId": "ca-app-pub-3940256099942544~3347511713",
+      "banner": "ca-app-pub-3940256099942544/9214589741"
+    },
+    "web": {
+      "unit": "/6355419/Travel/Europe/France/Paris",
+      "width": 300,
+      "height": 250
+    }
+  },
+  "includes": [
+    "ui/ui/ui.ui"
+  ]
+}
