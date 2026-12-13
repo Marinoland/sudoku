@@ -51,7 +51,6 @@
             "maxWidth": 240,
             "actions": {
               "change": {
-                "file": "ui/ui/sudoku.js",
                 "function": "sudoku.difficultyChanged()"
               }
             }
@@ -75,7 +74,6 @@
                 "fontSize": "16px",
                 "actions": {
                   "click": {
-                    "file": "ui/ui/sudoku.js",
                     "function": "sudoku.newGame()"
                   }
                 }
@@ -91,7 +89,6 @@
                 "fontSize": "16px",
                 "actions": {
                   "click": {
-                    "file": "ui/ui/sudoku.js",
                     "function": "sudoku.check()"
                   }
                 }
@@ -107,7 +104,6 @@
                 "fontSize": "16px",
                 "actions": {
                   "click": {
-                    "file": "ui/ui/sudoku.js",
                     "function": "sudoku.solve()"
                   }
                 }
@@ -158,7 +154,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -178,7 +173,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -198,7 +192,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -229,7 +222,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -249,7 +241,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -269,7 +260,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -300,7 +290,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -320,7 +309,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -340,7 +328,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -386,7 +373,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -406,7 +392,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -426,7 +411,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -457,7 +441,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -477,7 +460,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -497,7 +479,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -528,7 +509,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -548,7 +528,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -568,7 +547,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -614,7 +592,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -634,7 +611,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -654,7 +630,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -685,7 +660,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -705,7 +679,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -725,7 +698,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -756,7 +728,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -776,7 +747,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -796,7 +766,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -853,7 +822,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -873,7 +841,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -893,7 +860,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -924,7 +890,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -944,7 +909,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -964,7 +928,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -995,7 +958,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1015,7 +977,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1035,7 +996,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1081,7 +1041,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1101,7 +1060,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1121,7 +1079,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1152,7 +1109,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1172,7 +1128,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1192,7 +1147,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1223,7 +1177,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1243,7 +1196,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1263,7 +1215,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1309,7 +1260,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1329,7 +1279,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1349,7 +1298,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1380,7 +1328,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1400,7 +1347,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1420,7 +1366,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1451,7 +1396,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1471,7 +1415,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1491,7 +1434,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1548,7 +1490,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1568,7 +1509,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1588,7 +1528,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1619,7 +1558,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1639,7 +1577,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1659,7 +1596,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1690,7 +1626,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1710,7 +1645,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1730,7 +1664,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1776,7 +1709,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1796,7 +1728,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1816,7 +1747,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1847,7 +1777,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1867,7 +1796,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1887,7 +1815,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1918,7 +1845,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1938,7 +1864,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -1958,7 +1883,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2004,7 +1928,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2024,7 +1947,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2044,7 +1966,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2075,7 +1996,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2095,7 +2015,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2115,7 +2034,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2146,7 +2064,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2166,7 +2083,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2186,7 +2102,6 @@
                             "borderWidth": 1,
                             "actions": {
                               "click": {
-                                "file": "ui/ui/sudoku.js",
                                 "function": "sudoku.selectCell(event)"
                               }
                             }
@@ -2244,7 +2159,6 @@
                     "borderWidth": 1,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/sudoku.js",
                         "function": "sudoku.place(1)"
                       }
                     }
@@ -2265,7 +2179,6 @@
                     "borderWidth": 1,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/sudoku.js",
                         "function": "sudoku.place(2)"
                       }
                     }
@@ -2286,7 +2199,6 @@
                     "borderWidth": 1,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/sudoku.js",
                         "function": "sudoku.place(3)"
                       }
                     }
@@ -2307,7 +2219,6 @@
                     "borderWidth": 1,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/sudoku.js",
                         "function": "sudoku.place(4)"
                       }
                     }
@@ -2328,7 +2239,6 @@
                     "borderWidth": 1,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/sudoku.js",
                         "function": "sudoku.place(5)"
                       }
                     }
@@ -2349,7 +2259,6 @@
                     "borderWidth": 1,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/sudoku.js",
                         "function": "sudoku.place(6)"
                       }
                     }
@@ -2370,7 +2279,6 @@
                     "borderWidth": 1,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/sudoku.js",
                         "function": "sudoku.place(7)"
                       }
                     }
@@ -2391,7 +2299,6 @@
                     "borderWidth": 1,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/sudoku.js",
                         "function": "sudoku.place(8)"
                       }
                     }
@@ -2412,7 +2319,6 @@
                     "borderWidth": 1,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/sudoku.js",
                         "function": "sudoku.place(9)"
                       }
                     }
@@ -2431,7 +2337,6 @@
                 "fontSize": "16px",
                 "actions": {
                   "click": {
-                    "file": "ui/ui/sudoku.js",
                     "function": "sudoku.clearCell()"
                   }
                 },

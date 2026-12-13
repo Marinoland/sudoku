@@ -11,8 +11,8 @@ This repository describes the application. It does not contain a native toolkit.
 From the framework directory:
 
 ```sh
-./bin/marino_build linux "$HOME/code/marino_apps/sudoku"
-./bin/marino_run linux "$HOME/code/marino_apps/sudoku"
+./bin/marino build "$HOME/code/marino_apps/sudoku" linux
+./bin/marino run "$HOME/code/marino_apps/sudoku" linux
 ```
 
-Use `windows`, `android`, or `web` in place of `linux`. On Windows, run `bin\marino_build.bat` and `bin\marino_run.bat` the same way.
+Use `windows`, `android`, or `web` in place of `linux`. On Windows, run `bin\marino.bat build` and `bin\marino.bat run` the same way.
