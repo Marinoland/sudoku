@@ -1,7 +1,9 @@
 {
   "application": {
-    "id": "org.marino.sudoku",
-    "name": "Sudoku",
+    "id": "com.marinoland.sudoku",
+    "name": "Sudoku of Marinoland",
+    "version": "0.2",
+    "versionCode": 2,
     "icon": "assets/sudoku_icon.png"
   },
   "platforms": [
@@ -12,12 +14,13 @@
   ],
   "components": [
     "sound",
-    "ads"
+    "ads",
+    "file"
   ],
   "ads": {
     "android": {
-      "appId": "ca-app-pub-3940256099942544~3347511713",
-      "banner": "ca-app-pub-3940256099942544/9214589741"
+      "appId": "ca-app-pub-4725898675108801~9235751671",
+      "banner": "ca-app-pub-4725898675108801/6330386737"
     },
     "web": {
       "unit": "/6355419/Travel/Europe/France/Paris",

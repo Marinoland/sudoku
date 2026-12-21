@@ -7,11 +7,33 @@ var sudoku = new function() {
   var conflicts = {};
   var playing = null;
   var applyingDifficulty = false;
+  var notes = blankNotes();
+  var notesMode = false;
+  var undoStack = [];
+  var elapsed = 0;
+  var timerId = 0;
+  var finished = false;
+  var assisted = false;
+  var scores = [];
 
   function blank() {
     var board = [];
     var i;
     for (i = 0; i < SIZE; i++) board[i] = 0;
+    return board;
+  }
+
+  function blankNotes() {
+    var board = [];
+    var i;
+    for (i = 0; i < SIZE; i++) board[i] = "";
+    return board;
+  }
+
+  function copyBoard(source) {
+    var board = [];
+    var i;
+    for (i = 0; i < SIZE; i++) board[i] = source[i];
     return board;
   }
 
@@ -218,13 +240,31 @@ var sudoku = new function() {
     return { background: "#fffefb", foreground: "#1a1a1a" };
   }
 
+  function noteText(index) {
+    var text = notes[index] || "";
+    var seen = {};
+    var out = "";
+    var i, ch, digit;
+    for (i = 0; i < text.length; i++) {
+      ch = text.charAt(i);
+      if (ch >= "1" && ch <= "9") seen[ch] = true;
+    }
+    for (digit = 1; digit <= 9; digit++) {
+      ch = String(digit);
+      if (seen[ch]) out += ch;
+    }
+    return out;
+  }
+
   function labelFor(index) {
     var digit = puzzle[index];
-    if (index === selected) {
-      if (digit === 0) return "_";
-      return "[" + digit + "]";
+    var marks;
+    if (digit === 0) {
+      marks = noteText(index);
+      if (index === selected) return marks ? "[" + marks + "]" : "_";
+      return marks ? marks : " ";
     }
-    if (digit === 0) return " ";
+    if (index === selected) return "[" + digit + "]";
     if (conflicts[index] === true) return digit + "*";
     if (given[index]) return String(digit);
     return "(" + digit + ")";
@@ -243,6 +283,7 @@ var sudoku = new function() {
   function paintAll() {
     var i;
     for (i = 0; i < SIZE; i++) paintIndex(i);
+    paintTime();
   }
 
   function refreshConflicts() {
@@ -303,6 +344,307 @@ var sudoku = new function() {
     return true;
   }
 
+  function formatDuration(total) {
+    var seconds = total | 0;
+    var hours, minutes, remain, minuteText, secondText;
+    if (seconds < 0) seconds = 0;
+    hours = (seconds / 3600) | 0;
+    minutes = ((seconds % 3600) / 60) | 0;
+    remain = seconds % 60;
+    secondText = remain < 10 ? "0" + remain : String(remain);
+    if (hours > 0) {
+      minuteText = minutes < 10 ? "0" + minutes : String(minutes);
+      return hours + ":" + minuteText + ":" + secondText;
+    }
+    return minutes + ":" + secondText;
+  }
+
+  function paintTime() {
+    if (typeof dom !== "undefined" && typeof dom.setText === "function") {
+      dom.setText("elapsed-time", formatDuration(elapsed));
+    }
+  }
+
+  function displayStamp(at) {
+    var text = String(at || "");
+    var split = text.indexOf("T");
+    var date, clock, end, second;
+    if (split < 0) return text;
+    date = text.substring(0, split);
+    clock = text.substring(split + 1);
+    end = clock.indexOf(".");
+    if (end < 0) end = clock.indexOf("Z");
+    if (end >= 0) clock = clock.substring(0, end);
+    if (clock.charAt(clock.length - 1) === "Z") clock = clock.substring(0, clock.length - 1);
+    second = clock.indexOf(":");
+    if (second >= 0) second = clock.indexOf(":", second + 1);
+    if (second > 0) clock = clock.substring(0, second);
+    return date + " " + clock;
+  }
+
+  function paintScores() {
+    var lines = [];
+    var i, game;
+    if (typeof dom === "undefined" || typeof dom.setOptions !== "function") return;
+    if (!scores.length) {
+      dom.setOptions("best-times", ["No finished games yet"], 0);
+      return;
+    }
+    for (i = 0; i < scores.length; i++) {
+      game = scores[i];
+      lines.push((i + 1) + ". " + formatDuration(game.seconds) + "  " + game.difficulty + "  " + displayStamp(game.at));
+    }
+    dom.setOptions("best-times", lines, 0);
+  }
+
+  function paintNotesButton() {
+    if (typeof dom !== "undefined" && typeof dom.setText === "function") {
+      dom.setText("notes-mode", notesMode ? "Notes on" : "Notes");
+    }
+  }
+
+  function stamp() {
+    var now = new Date();
+    if (typeof now.toISOString === "function") return now.toISOString();
+    return String(now.getTime());
+  }
+
+  function writeFile(name, text) {
+    var pending;
+    if (typeof api === "undefined" || !api.file || typeof api.file.write !== "function") return;
+    pending = api.file.write(name, text);
+    if (pending && typeof pending.then === "function") pending.then(function() {}, function() {});
+  }
+
+  function saveGame() {
+    var doc, flags, i;
+    if (!solution) return;
+    flags = [];
+    for (i = 0; i < SIZE; i++) flags[i] = given[i] === true;
+    doc = {
+      puzzle: copyBoard(puzzle),
+      solution: copyBoard(solution),
+      given: flags,
+      notes: copyBoard(notes),
+      difficulty: playing || "Easy",
+      elapsed: elapsed | 0,
+      finished: finished === true,
+      assisted: assisted === true,
+      selected: selected
+    };
+    writeFile("sudoku-save", JSON.stringify(doc));
+  }
+
+  function saveScores() {
+    writeFile("sudoku-scores", JSON.stringify({ games: scores }));
+  }
+
+  function stopTimer() {
+    if (!timerId) return;
+    if (typeof api !== "undefined" && typeof api.clearInterval === "function") {
+      try { api.clearInterval(timerId); } catch (error) {}
+    }
+    timerId = 0;
+  }
+
+  function startTimer() {
+    stopTimer();
+    if (finished || assisted) return;
+    if (typeof api === "undefined" || typeof api.setInterval !== "function") return;
+    try {
+      timerId = api.setInterval(function() {
+        elapsed = (elapsed | 0) + 1;
+        paintTime();
+        saveGame();
+      }, 1000);
+    } catch (error) {
+      timerId = 0;
+    }
+  }
+
+  function snapshot() {
+    return {
+      puzzle: copyBoard(puzzle),
+      notes: copyBoard(notes),
+      selected: selected,
+      finished: finished === true,
+      assisted: assisted === true
+    };
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > 200) undoStack.shift();
+  }
+
+  function recordScore() {
+    var next = scores.slice(0);
+    next.push({
+      at: stamp(),
+      seconds: elapsed < 0 ? 0 : (elapsed | 0),
+      difficulty: playing || difficultyName()
+    });
+    next.sort(function(a, b) {
+      if (a.seconds !== b.seconds) return a.seconds - b.seconds;
+      if (a.at < b.at) return -1;
+      if (a.at > b.at) return 1;
+      return 0;
+    });
+    if (next.length > 10) next.length = 10;
+    scores = next;
+    paintScores();
+    saveScores();
+  }
+
+  function noteCompletion() {
+    if (finished || assisted) return;
+    finished = true;
+    stopTimer();
+    setMessage("Solved.");
+    recordScore();
+    saveGame();
+    play("solved");
+  }
+
+  function digitsOk(list, allowZero) {
+    var i, value, lowest;
+    if (!list || list.length !== SIZE) return false;
+    lowest = allowZero ? 0 : 1;
+    for (i = 0; i < SIZE; i++) {
+      value = list[i];
+      if (typeof value !== "number" || value !== (value | 0) || value < lowest || value > 9) return false;
+    }
+    return true;
+  }
+
+  function applySave(doc) {
+    var i, j, text, ch;
+    if (!doc || typeof doc !== "object") return false;
+    if (!digitsOk(doc.puzzle, true) || !digitsOk(doc.solution, false)) return false;
+    if (!doc.given || doc.given.length !== SIZE || !doc.notes || doc.notes.length !== SIZE) return false;
+    if (doc.difficulty !== "Easy" && doc.difficulty !== "Medium" && doc.difficulty !== "Hard") return false;
+    if (typeof doc.elapsed !== "number" || !isFinite(doc.elapsed) || doc.elapsed < 0) return false;
+    if (typeof doc.finished !== "boolean" || typeof doc.assisted !== "boolean") return false;
+    if (typeof doc.selected !== "number" || doc.selected !== (doc.selected | 0) || doc.selected < -1 || doc.selected >= SIZE) return false;
+    for (i = 0; i < SIZE; i++) {
+      if (typeof doc.given[i] !== "boolean") return false;
+      if (doc.given[i] && doc.puzzle[i] !== doc.solution[i]) return false;
+      text = doc.notes[i];
+      if (typeof text !== "string") return false;
+      for (j = 0; j < text.length; j++) {
+        ch = text.charAt(j);
+        if (ch < "1" || ch > "9") return false;
+      }
+    }
+    puzzle = copyBoard(doc.puzzle);
+    solution = copyBoard(doc.solution);
+    given = [];
+    notes = blankNotes();
+    for (i = 0; i < SIZE; i++) {
+      given[i] = doc.given[i];
+      notes[i] = doc.notes[i];
+      if (given[i]) notes[i] = "";
+      else notes[i] = noteText(i);
+    }
+    playing = doc.difficulty;
+    elapsed = doc.elapsed | 0;
+    finished = doc.finished;
+    assisted = doc.assisted;
+    selected = doc.selected;
+    undoStack = [];
+    conflicts = {};
+    return true;
+  }
+
+  function applyScores(doc) {
+    var games, next, i, game;
+    if (!doc || Object.prototype.toString.call(doc.games) !== "[object Array]") return false;
+    games = doc.games;
+    next = [];
+    for (i = 0; i < games.length; i++) {
+      game = games[i];
+      if (!game || typeof game.at !== "string" || game.at === "") continue;
+      if (typeof game.seconds !== "number" || !isFinite(game.seconds) || game.seconds < 0) continue;
+      if (game.difficulty !== "Easy" && game.difficulty !== "Medium" && game.difficulty !== "Hard") continue;
+      next.push({ at: game.at, seconds: game.seconds | 0, difficulty: game.difficulty });
+    }
+    next.sort(function(a, b) {
+      if (a.seconds !== b.seconds) return a.seconds - b.seconds;
+      if (a.at < b.at) return -1;
+      if (a.at > b.at) return 1;
+      return 0;
+    });
+    if (next.length > 10) next.length = 10;
+    scores = next;
+    return true;
+  }
+
+  function showRestored() {
+    var clues = 0;
+    var i;
+    restoreDifficulty(playing);
+    refreshConflicts();
+    paintAll();
+    paintNotesButton();
+    paintScores();
+    if (finished || assisted) stopTimer();
+    else startTimer();
+    for (i = 0; i < SIZE; i++) if (given[i]) clues++;
+    if (finished) setMessage("Solved.");
+    else setMessage(playing + " puzzle, " + clues + " clues.");
+  }
+
+  function boot() {
+    var pending, restored, platform;
+    showScreen(false);
+    paintTime();
+    paintScores();
+    paintNotesButton();
+    if (typeof api.platform === "function") {
+      platform = api.platform();
+      if ((platform === "android" || platform === "web") && api.ads && typeof api.ads.banner === "function") {
+        api.ads.banner("top");
+      }
+    }
+    if (!api.file || typeof api.file.read !== "function") {
+      sudoku.newGame();
+      return;
+    }
+    pending = 2;
+    restored = false;
+    function settle() {
+      pending--;
+      if (pending > 0) return;
+      paintScores();
+      if (restored) showRestored();
+      else sudoku.newGame();
+    }
+    function readInto(name, accept) {
+      var pendingRead;
+      try {
+        pendingRead = api.file.read(name);
+      } catch (error) {
+        settle();
+        return;
+      }
+      if (!pendingRead || typeof pendingRead.then !== "function") {
+        settle();
+        return;
+      }
+      pendingRead.then(function(text) { accept(text); settle(); }, function() { settle(); });
+    }
+    readInto("sudoku-save", function(text) {
+      var doc = null;
+      try { doc = JSON.parse(text); } catch (error) { doc = null; }
+      restored = applySave(doc);
+    });
+    readInto("sudoku-scores", function(text) {
+      var doc = null;
+      try { doc = JSON.parse(text); } catch (error) { doc = null; }
+      applyScores(doc);
+    });
+  }
+
   function reportProgress() {
     var count = refreshConflicts();
     if (isComplete() && count === 0) setMessage("Solved.");
@@ -318,8 +660,16 @@ var sudoku = new function() {
       play("denied");
       return false;
     }
+    notes = blankNotes();
+    undoStack = [];
+    elapsed = 0;
+    finished = false;
+    assisted = false;
     playing = difficultyName();
     paintAll();
+    paintNotesButton();
+    startTimer();
+    saveGame();
     setMessage(playing + " puzzle, " + clues + " clues.");
     play("new");
     return true;
@@ -355,6 +705,8 @@ var sudoku = new function() {
     requestNewGame();
   };
 
+  this.begin = boot;
+
   this.difficultyChanged = function() {
     if (applyingDifficulty || playing === null) return;
     if (difficultyName() === playing) return;
@@ -373,9 +725,59 @@ var sudoku = new function() {
       play("denied");
       return;
     }
-    setMessage("Enter a number, or Clear.");
+    if (finished) {
+      setMessage("This puzzle is finished.");
+      play("tap");
+      return;
+    }
+    setMessage(notesMode ? "Toggle a note, or Clear." : "Enter a number, or Clear.");
     play("tap");
   };
+
+  function toggleNote(digit) {
+    var current, next, ch, i, found;
+    if (selected < 0) {
+      setMessage("Select a cell.");
+      play("denied");
+      return;
+    }
+    if (given[selected]) {
+      setMessage("That number is given.");
+      play("denied");
+      return;
+    }
+    if (finished) {
+      setMessage("This puzzle is finished.");
+      play("denied");
+      return;
+    }
+    ch = String(digit);
+    current = noteText(selected);
+    next = "";
+    found = false;
+    for (i = 0; i < current.length; i++) {
+      if (current.charAt(i) === ch) found = true;
+      else next += current.charAt(i);
+    }
+    if (!found) next += ch;
+    pushUndo();
+    if (puzzle[selected] !== 0) puzzle[selected] = 0;
+    notes[selected] = noteTextValue(next);
+    reportProgress();
+    paintAll();
+    saveGame();
+    setMessage(notes[selected] ? "Note " + notes[selected] + "." : "Note cleared.");
+    play("tap");
+  }
+
+  function noteTextValue(text) {
+    var saved = notes[selected];
+    var sorted;
+    notes[selected] = text;
+    sorted = noteText(selected);
+    notes[selected] = saved;
+    return sorted;
+  }
 
   this.place = function(digit) {
     var count;
@@ -392,12 +794,33 @@ var sudoku = new function() {
       return;
     }
     if (isNaN(digit) || digit < 1 || digit > 9) return;
+    if (finished) {
+      setMessage("This puzzle is finished.");
+      play("denied");
+      return;
+    }
+    if (notesMode) {
+      toggleNote(digit);
+      return;
+    }
+    pushUndo();
     puzzle[selected] = digit;
+    notes[selected] = "";
     count = reportProgress();
     paintAll();
-    if (isComplete() && count === 0) play("solved");
-    else if (conflicts[selected] === true) play("conflict");
-    else play("place");
+    if (isComplete() && count === 0) {
+      if (!assisted) noteCompletion();
+      else {
+        finished = true;
+        stopTimer();
+        saveGame();
+        play("solved");
+      }
+    } else {
+      saveGame();
+      if (conflicts[selected] === true) play("conflict");
+      else play("place");
+    }
   };
 
   this.clearCell = function() {
@@ -412,19 +835,35 @@ var sudoku = new function() {
       play("denied");
       return;
     }
+    if (finished) {
+      setMessage("This puzzle is finished.");
+      play("denied");
+      return;
+    }
+    if (puzzle[selected] === 0 && noteText(selected) === "") {
+      setMessage("Cleared.");
+      play("clear");
+      return;
+    }
+    pushUndo();
     puzzle[selected] = 0;
+    notes[selected] = "";
     reportProgress();
     paintAll();
     if (!isComplete()) setMessage("Cleared.");
     play("clear");
+    saveGame();
   };
 
   this.check = function() {
     var count = refreshConflicts();
     paintAll();
     if (isComplete() && count === 0) {
-      setMessage("Solved.");
-      play("solved");
+      if (!assisted && !finished) noteCompletion();
+      else {
+        setMessage("Solved.");
+        play("solved");
+      }
     } else if (count === 0) {
       setMessage("No conflicts so far.");
       play("tap");
@@ -434,6 +873,19 @@ var sudoku = new function() {
     }
   };
 
+  function showScreen(menu) {
+    dom.setVisible("play", !menu);
+    dom.setVisible("menu-screen", !!menu);
+  }
+
+  this.showMenu = function() {
+    showScreen(true);
+  };
+
+  this.showBoard = function() {
+    showScreen(false);
+  };
+
   this.solve = function() {
     var i;
     if (!solution) {
@@ -441,12 +893,56 @@ var sudoku = new function() {
       play("denied");
       return;
     }
-    for (i = 0; i < SIZE; i++) puzzle[i] = solution[i];
+    if (finished) {
+      setMessage("Solved.");
+      play("solved");
+      return;
+    }
+    pushUndo();
+    for (i = 0; i < SIZE; i++) {
+      puzzle[i] = solution[i];
+      notes[i] = "";
+    }
     selected = -1;
     conflicts = {};
+    assisted = true;
+    finished = true;
+    stopTimer();
     paintAll();
+    saveGame();
     setMessage("Solved.");
     play("solved");
+  };
+
+  this.toggleNotes = function() {
+    notesMode = !notesMode;
+    paintNotesButton();
+    setMessage(notesMode ? "Notes on. A digit toggles a candidate." : "Notes off.");
+    play("tap");
+  };
+
+  this.undo = function() {
+    var snap;
+    if (!undoStack.length) {
+      setMessage("Nothing to undo.");
+      play("denied");
+      return;
+    }
+    snap = undoStack.pop();
+    puzzle = snap.puzzle;
+    notes = snap.notes;
+    selected = snap.selected;
+    finished = snap.finished;
+    assisted = snap.assisted;
+    conflicts = {};
+    refreshConflicts();
+    paintAll();
+    paintNotesButton();
+    if (finished || assisted) stopTimer();
+    else startTimer();
+    saveGame();
+    setMessage("Undid the last edit.");
+    play("tap");
   };
 
   function moveSelection(rowStep, colStep) {
@@ -464,8 +960,11 @@ var sudoku = new function() {
     if (given[selected]) {
       setMessage("That number is given.");
       play("denied");
+    } else if (finished) {
+      setMessage("This puzzle is finished.");
+      play("tap");
     } else {
-      setMessage("Enter a number, or Clear.");
+      setMessage(notesMode ? "Toggle a note, or Clear." : "Enter a number, or Clear.");
       play("tap");
     }
   }
@@ -497,6 +996,14 @@ var sudoku = new function() {
       moveSelection(1, 0);
       return true;
     }
+    if (key === "n" || key === "N") {
+      sudoku.toggleNotes();
+      return true;
+    }
+    if (key === "u" || key === "U") {
+      sudoku.undo();
+      return true;
+    }
     if (key === "Backspace" || key === "Delete" || key === "0") {
       sudoku.clearCell();
       return true;
@@ -512,11 +1019,7 @@ var sudoku = new function() {
 
 if (typeof api !== "undefined" && typeof api.onReady === "function") {
   api.onReady(function() {
-    var platform = api.platform();
-    if (platform === "android" || platform === "web") {
-      api.ads.banner();
-    }
-    sudoku.newGame();
+    sudoku.begin();
   });
 }
 
