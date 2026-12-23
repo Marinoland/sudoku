@@ -874,8 +874,13 @@ var sudoku = new function() {
   };
 
   function showScreen(menu) {
-    dom.setVisible("play", !menu);
-    dom.setVisible("menu-screen", !!menu);
+    dom.suspendLayout();
+    try {
+      dom.setVisible("play", !menu);
+      dom.setVisible("menu-screen", !!menu);
+    } finally {
+      dom.resumeLayout();
+    }
   }
 
   this.showMenu = function() {
