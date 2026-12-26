@@ -1,7 +1,4 @@
 {
-  "scripts": [
-    "sudoku.js"
-  ],
   "ui": {
     "window": {
       "title": "Sudoku",
